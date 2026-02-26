@@ -19,8 +19,12 @@ def create_user():
         email=data["email"]
     )
 
-    db.session.add(user)
-    db.session.commit()
+    try:
+        db.session.add(user)
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({"error": "Username or email already exists"}), 400
 
     return jsonify({"message": "User created", "user_id": user.id}), 201
 
@@ -42,8 +46,12 @@ def create_task():
         status=data.get("status", "pending")
     )
 
-    db.session.add(task)
-    db.session.commit()
+    try:
+        db.session.add(task)
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({"error": "Failed to create task, invalid user_id or database error"}), 400
 
     return jsonify({"message": "Task created", "task_id": task.id}), 201
 
