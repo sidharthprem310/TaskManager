@@ -4,6 +4,19 @@ from .models import Task, User
 
 api = Blueprint("api", __name__)
 
+@api.route("/", methods=["GET"])
+def api_index():
+    return jsonify({
+        "message": "TaskManager API endpoints",
+        "endpoints": [
+            "POST /api/users",
+            "GET /api/tasks",
+            "POST /api/tasks",
+            "PUT /api/tasks/<id>",
+            "DELETE /api/tasks/<id>"
+        ]
+    })
+
 # -------------------------------
 # Create User
 # -------------------------------

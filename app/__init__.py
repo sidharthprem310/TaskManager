@@ -11,6 +11,15 @@ def create_app():
 
     app.register_blueprint(api, url_prefix="/api")
 
+    @app.route("/")
+    def index():
+        from flask import jsonify
+        return jsonify({
+            "message": "Welcome to the TaskManager API!",
+            "status": "running",
+            "docs": "/api/"
+        })
+
     with app.app_context():
         db.create_all()
 
